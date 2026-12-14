@@ -5,3 +5,4 @@ Console.OutputEncoding = Encoding.UTF8;
 CourseInfo.Print();
 Lab02Demo.Run();
 Lab03Demo.Run();
+Lab04Demo.Run();
