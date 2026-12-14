@@ -19,6 +19,8 @@ public sealed class Workout
     public IReadOnlyCollection<Exercise> Exercises => _exercises.AsReadOnly();
     public decimal TotalVolume => _exercises.Sum(exercise => exercise.TotalVolume);
 
+    public event EventHandler<Workout>? WorkoutCompleted;
+
     public Exercise AddExercise(string name)
     {
         if (Status is WorkoutStatus.Completed or WorkoutStatus.Cancelled)
@@ -41,6 +43,7 @@ public sealed class Workout
         if (Status != WorkoutStatus.InProgress)
             throw new InvalidOperationException("Only a workout in progress can be completed.");
         Status = WorkoutStatus.Completed;
+        WorkoutCompleted?.Invoke(this, this);
     }
 
     public void Cancel()

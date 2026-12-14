@@ -6,3 +6,4 @@ CourseInfo.Print();
 Lab02Demo.Run();
 Lab03Demo.Run();
 Lab04Demo.Run();
+Lab05Demo.Run();
