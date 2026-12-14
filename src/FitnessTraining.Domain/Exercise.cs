@@ -11,6 +11,7 @@ public sealed class Exercise
     }
 
     public string Name { get; }
+    public ExerciseTarget? Target { get; private set; }
     public IReadOnlyCollection<ExerciseSet> Sets => _sets.AsReadOnly();
     public decimal TotalVolume => _sets.Sum(set => set.Volume);
     public int TotalRepetitions => _sets.Sum(set => set.Repetitions);
@@ -26,5 +27,13 @@ public sealed class Exercise
     public bool RemoveSet(ExerciseSet set)
     {
         return _sets.Remove(set);
+    }
+
+    public void SetTarget(int repetitions, decimal? weight)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(repetitions);
+        if (weight is < 0)
+            throw new ArgumentOutOfRangeException(nameof(weight), "Weight cannot be negative.");
+        Target = new ExerciseTarget(Name, repetitions, weight);
     }
 }
