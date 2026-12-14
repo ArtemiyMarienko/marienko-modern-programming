@@ -1,0 +1,16 @@
+namespace FitnessTraining.Domain.Repositories;
+
+public sealed class InMemoryRepository<T> where T : class
+{
+    private readonly List<T> _items = [];
+
+    public void Add(T item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        _items.Add(item);
+    }
+
+    public bool Remove(T item) => _items.Remove(item);
+
+    public IReadOnlyCollection<T> GetAll() => _items.AsReadOnly();
+}
