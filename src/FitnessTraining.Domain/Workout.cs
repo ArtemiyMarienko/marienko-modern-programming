@@ -42,7 +42,10 @@ public sealed class Workout
     {
         if (Status != WorkoutStatus.InProgress)
             throw new InvalidOperationException("Only a workout in progress can be completed.");
+        if (!_exercises.Any(exercise => exercise.Sets.Count > 0))
+            throw new DomainRuleViolationException("A workout without any set cannot be completed.");
         Status = WorkoutStatus.Completed;
+        _exercises.ForEach(exercise => exercise.Lock());
         WorkoutCompleted?.Invoke(this, this);
     }
 
@@ -51,5 +54,6 @@ public sealed class Workout
         if (Status is WorkoutStatus.Completed or WorkoutStatus.Cancelled)
             throw new InvalidOperationException($"Workout with status {Status} cannot be cancelled.");
         Status = WorkoutStatus.Cancelled;
+        _exercises.ForEach(exercise => exercise.Lock());
     }
 }
