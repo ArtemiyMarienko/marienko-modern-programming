@@ -2,15 +2,30 @@ namespace FitnessTraining.Domain;
 
 public sealed class Athlete
 {
-    public Athlete(string name, string email)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
-        ArgumentException.ThrowIfNullOrWhiteSpace(email);
-        Name = name.Trim();
-        Email = email.Trim();
-    }
+    private readonly string _name = string.Empty;
+    private readonly string _email = string.Empty;
 
     public Guid Id { get; } = Guid.NewGuid();
-    public string Name { get; }
-    public string Email { get; }
+
+    public required string Name
+    {
+        get => _name;
+        init
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(value);
+            _name = value.Trim();
+        }
+    }
+
+    public required string Email
+    {
+        get => _email;
+        init
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(value);
+            _email = value.Trim();
+        }
+    }
+
+    public string? Notes { get; init; }
 }
