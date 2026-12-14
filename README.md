@@ -14,4 +14,5 @@
 
 ```powershell
 dotnet run --project src/FitnessTraining.App
+dotnet test
 ```
