@@ -8,3 +8,4 @@ Lab03Demo.Run();
 Lab04Demo.Run();
 Lab05Demo.Run();
 Lab06Demo.Run();
+await Lab07Demo.RunAsync();
